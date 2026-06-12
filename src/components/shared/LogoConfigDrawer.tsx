@@ -33,6 +33,10 @@ interface Props {
   onConfigChange: (config: LogoConfig) => void;
 }
 
+const DEFAULT_LOGOS = ["/company.png", "/university.png"];
+
+const isDefaultLogo = (url?: string) => DEFAULT_LOGOS.includes(url || "");
+
 const LogoConfigDrawer: React.FC<Props> = ({
   isOpen,
   onClose,
@@ -68,8 +72,8 @@ const LogoConfigDrawer: React.FC<Props> = ({
   useEffect(() => {
     if (isOpen) {
       setConfig(initialConfig || DEFAULT_LOGO_CONFIG);
-      setPreviewUrl(logo || "");
-      setImageUrl(logo || "");
+      setPreviewUrl(logo === "" ? "" : logo || "");
+      setImageUrl(isDefaultLogo(logo) ? "" : logo || "");
     }
 
     const handleClick = (e: MouseEvent) => {
